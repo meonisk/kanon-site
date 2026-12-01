@@ -763,8 +763,27 @@ nav {
   max-width: 38ch;
   margin-top: 8px;
 }
+.online-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.online-option h3,
+.online-option p {
+  margin: 0;
+}
+.online-option h3 {
+  font: 400 24px/1.2 Book, Georgia, serif;
+}
+.online-option p {
+  max-width: 65ch;
+  color: var(--muted);
+}
 @media (max-width: 700px) {
-  .journey ol {
+  .journey ol,
+  .online-option {
     grid-template-columns: 1fr;
     gap: 12px;
   }
