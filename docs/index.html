@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100f0e" />
+    <title>Канон — проверка рукописи перед сдачей | Закрытая бета</title>
+    <meta
+      name="description"
+      content="Сверьте числа, термины и ссылки в научной работе. Посмотрите пример замечания и подайте заявку на закрытый бета-тест Канона."
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="Канон, главная"
+        ><i aria-hidden="true">К</i> Канон</a
+      >
+      <nav aria-label="Разделы">
+        <a href="#map">Карта текста</a><a href="#apply">Подать заявку ↘</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="hero">
+          <p class="eyebrow">Проверка научных текстов онлайн</p>
+          <h1>Таблицу убрали.<br /><em>А ссылку?</em></h1>
+          <p class="lead">
+            После правок легко пропустить ссылку на исчезнувшую таблицу. Канон
+            сверяет ссылки, числа и термины по всей рукописи и показывает места,
+            к которым стоит вернуться.
+          </p>
+          <div class="hero-links">
+            <a href="#apply">Записаться на бета-тест ↗</a
+            ><a href="#map">Посмотреть отчёт ↓</a>
+          </div>
+          <figure class="proof" data-reviewed="true">
+            <figcaption>
+              <span class="live-dot"></span>Разбор рукописи <span>Демо</span>
+            </figcaption>
+            <div class="paper-stage">
+              <div class="paper">
+                <div class="folio">
+                  Результаты исследования <span>с. 24</span>
+                </div>
+                <blockquote>
+                  «Данные приведены<br />в таблице <mark>12</mark>».
+                </blockquote>
+                <div class="paper-lines" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="proof-foot">
+              <p class="verdict" aria-live="polite">
+                <b>Проверьте ссылку</b><br />В рукописи есть таблицы 1–11.
+              </p>
+              <button
+                type="button"
+                class="review-toggle"
+                aria-pressed="true"
+                aria-label="Подсветка замечания"
+              >
+                Подсветка <i aria-hidden="true"></i>
+              </button>
+            </div>
+          </figure>
+        </div>
+        <section class="panel" id="apply" aria-labelledby="formtitle">
+          <p class="eyebrow">Закрытая бета · Анкета</p>
+          <h2 id="formtitle">Получить приглашение</h2>
+          <p>
+            Для заявки достаточно почты и типа работы. Участников приглашаем
+            письмом после отбора. Рукопись понадобится, когда вы решите
+            попробовать проверку.
+          </p>
+          <form>
+            <label for="email">Электронная почта</label
+            ><input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              placeholder="name@example.ru"
+            />
+            <fieldset>
+              <legend>Какой текст вы хотите проверить?</legend>
+              <div class="choices">
+                <label
+                  ><input
+                    required
+                    type="radio"
+                    name="kind"
+                    value="Диссертация"
+                  />Диссертация</label
+                ><label
+                  ><input
+                    type="radio"
+                    name="kind"
+                    value="Статья"
+                  />Статья</label
+                ><label
+                  ><input
+                    type="radio"
+                    name="kind"
+                    value="Диплом"
+                  />Диплом</label
+                ><label
+                  ><input type="radio" name="kind" value="Другой текст" />Другой
+                  текст</label
+                >
+              </div>
+            </fieldset>
+            <label for="task"
+              >Что сложнее всего при вычитке? <small>По желанию</small></label
+            ><textarea
+              id="task"
+              name="task"
+              rows="2"
+              maxlength="1500"
+              placeholder="Например, сверить ссылки после перестановки глав"
+            ></textarea>
+            <label class="consent"
+              ><input type="checkbox" name="consent" required />
+              <span
+                >Согласен на использование ответов и почты для отбора и связи по
+                бета-тесту.</span
+              ></label
+            >
+            <button type="submit">
+              Подать заявку <span aria-hidden="true">↗</span></button
+            ><output role="status"></output>
+          </form>
+        </section>
+      </section>
+      <section class="product" id="map">
+        <p class="eyebrow">Возможности · пример отчёта</p>
+        <h2>Карта рукописи</h2>
+        <p>
+          После перестановки глав ссылка может вести к исчезнувшей таблице, а
+          число в выводах — расходиться с результатами. Канон собирает такие
+          места в отчёт. Выберите раздел примера, чтобы посмотреть замечание.
+        </p>
+        <div class="atlas">
+          <div class="chapters" aria-label="Разделы рукописи">
+            <button type="button" aria-pressed="true" style="--group: #c592be">
+              Введение <span>Термины</span>
+            </button>
+            <button type="button" aria-pressed="false" style="--group: #5fbcc3">
+              Методика <span>Ссылки</span>
+            </button>
+            <button type="button" aria-pressed="false" style="--group: #e3ac4c">
+              Результаты <span>Числа</span>
+            </button>
+          </div>
+          <article class="excerpt" aria-live="polite" style="--group: #c592be">
+            <small>Введение · абзац 3</small>
+            <blockquote>«Для обработки использовали метод МК».</blockquote>
+            <b>Две расшифровки сокращения</b>
+            <p>
+              Во введении МК означает «метод кластеризации», а в методике —
+              «метод классификации». Проверьте, о каком методе идёт речь.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="product journey">
+        <p class="eyebrow">Участие в бета-тесте</p>
+        <h2>От заявки до первой вычитки</h2>
+        <ol>
+          <li>
+            <b>Оставьте заявку</b>
+            <p>
+              Укажите, что готовите к сдаче. Можно описать проблему, которую
+              хотите проверить на своей работе.
+            </p>
+          </li>
+          <li>
+            <b>Откройте приглашение</b>
+            <p>
+              Если ваш сценарий подойдёт для теста, команда пришлёт письмо с
+              инструкцией по доступу.
+            </p>
+          </li>
+          <li>
+            <b>Проверьте свой DOCX</b>
+            <p>
+              Загрузите файл в браузере. В отчёте по персональной ссылке
+              откройте отмеченные места и решите, какие из них исправить.
+            </p>
+          </li>
+        </ol>
+        <a class="end-cta" href="#apply">Подать заявку ↑</a>
+      </section>
+    </main>
+    <footer>
+      <span>Канон</span><span>Сервис проверки научных текстов</span>
+    </footer>
+  </body>
+</html>
