@@ -4,11 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100f0e" />
-    <title>Канон — проверка рукописи перед сдачей | Закрытая бета</title>
+    <title>Канон — сервис для связных текстов</title>
     <meta
       name="description"
-      content="Сверьте числа, термины и ссылки в научной работе. Посмотрите пример замечания и подайте заявку на закрытый бета-тест Канона."
+      content="Канон находит расхождения между разделами одного документа. Сопоставьте два фрагмента статьи, отчёта, ТЗ, договора или книги и подайте заявку на закрытый бета-тест."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Канон — сервис для связных текстов" />
+    <meta
+      property="og:description"
+      content="В одном разделе выборка состоит из 170 слов, в другом — из 240. Посмотрите, как Канон помогает автору найти такие расхождения."
+    />
+    <meta property="og:url" content="https://meonisk.github.io/kanon-site/" />
+    <meta
+      property="og:image"
+      content="https://meonisk.github.io/kanon-site/kanon-share.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Канон сопоставляет два фрагмента. В методике выборка составляет 170 слов, в результатах — 240."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./style.css" />
     <script defer src="./site.js"></script>
   </head>
@@ -17,127 +36,286 @@
       <a class="brand" href="./" aria-label="Канон, главная"
         ><i aria-hidden="true">К</i> Канон</a
       >
-      <nav aria-label="Разделы">
-        <a href="#map">Карта текста</a><a href="#apply">Подать заявку ↘</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#map">Примеры</a>
+        <a href="#review">О проверке</a>
+        <a href="#apply">Заявка ↘</a>
       </nav>
     </header>
     <main>
       <section class="intro">
         <div class="hero">
-          <p class="eyebrow">Проверка научных текстов онлайн</p>
-          <h1>Таблицу убрали.<br /><em>А ссылку?</em></h1>
+          <p class="eyebrow">Сервис для связных текстов</p>
+          <h1>Где текст расходится <em>сам с собой?</em></h1>
           <p class="lead">
-            После правок легко пропустить ссылку на исчезнувшую таблицу. Канон
-            сверяет ссылки, числа и термины по всей рукописи и показывает места,
-            к которым стоит вернуться.
+            Вы уточнили число в одном разделе, а в другом осталось прежнее
+            значение. Канон находит связанные места в документе и показывает,
+            где разошлись числа, ссылки или формулировки. Вы читаете фрагменты
+            рядом и решаете, что исправить.
           </p>
           <div class="hero-links">
-            <a href="#apply">Записаться на бета-тест ↗</a
-            ><a href="#map">Посмотреть отчёт ↓</a>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLScjAQk9wkzY-cNk_GHwXkcHUlx97tTZ7Z49xyu50bWlk2k0cw/viewform"
+              >Подать заявку на бета-тест ↗</a
+            >
+            <a href="#map">Разобрать пример ↓</a>
           </div>
-          <figure class="proof" data-reviewed="true">
-            <figcaption>
-              <span class="live-dot"></span>Разбор рукописи <span>Демо</span>
-            </figcaption>
-            <div class="paper-stage">
-              <div class="paper">
-                <div class="folio">
-                  Результаты исследования <span>с. 24</span>
-                </div>
-                <blockquote>
-                  «Данные приведены<br />в таблице <mark>12</mark>».
-                </blockquote>
-                <div class="paper-lines" aria-hidden="true"></div>
-              </div>
-            </div>
-            <div class="proof-foot">
-              <p class="verdict" aria-live="polite">
-                <b>Проверьте ссылку</b><br />В рукописи есть таблицы 1–11.
-              </p>
-              <button
-                type="button"
-                class="review-toggle"
-                aria-pressed="true"
-                aria-label="Подсветка замечания"
-              >
-                Подсветка <i aria-hidden="true"></i>
-              </button>
-            </div>
-          </figure>
         </div>
-        <section class="panel" id="apply" aria-labelledby="formtitle">
-          <p class="eyebrow">Закрытая бета · Анкета</p>
-          <h2 id="formtitle">Получить приглашение</h2>
-          <p>
-            Для заявки достаточно почты и типа работы. Участников приглашаем
-            письмом после отбора. Рукопись понадобится, когда вы решите
-            попробовать проверку.
-          </p>
-          <a class="end-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScjAQk9wkzY-cNk_GHwXkcHUlx97tTZ7Z49xyu50bWlk2k0cw/viewform">Заполнить анкету ↗</a>
-          <div class="qr-entry"><img src="./beta-qr.png" width="160" height="160" alt="QR-код анкеты КАНОН"><p><strong>Открыть на телефоне</strong><br>Наведите камеру на код. Откроется та же анкета в Google Формах.</p></div>
-        </section>
-      </section>
-      <section class="product" id="map">
-        <p class="eyebrow">Возможности · пример отчёта</p>
-        <h2>Карта рукописи</h2>
-        <p>
-          После перестановки глав ссылка может вести к исчезнувшей таблице, а
-          число в выводах — расходиться с результатами. Канон собирает такие
-          места в отчёт. Выберите раздел примера, чтобы посмотреть замечание.
-        </p>
-        <div class="atlas">
-          <div class="chapters" aria-label="Разделы рукописи">
-            <button type="button" aria-pressed="true" style="--group: #c592be">
-              Введение <span>Термины</span>
-            </button>
-            <button type="button" aria-pressed="false" style="--group: #5fbcc3">
-              Методика <span>Ссылки</span>
-            </button>
-            <button type="button" aria-pressed="false" style="--group: #e3ac4c">
-              Результаты <span>Числа</span>
-            </button>
+        <figure class="proof" data-reviewed="true">
+          <figcaption>
+            <span class="live-dot" aria-hidden="true"></span>Два места в
+            документе <span>Пример</span>
+          </figcaption>
+          <div class="paper-stage">
+            <div class="paper">
+              <div class="folio">3.1. Материал</div>
+              <blockquote>
+                «Выборка состояла из <mark>170</mark>&nbsp;слов».
+              </blockquote>
+              <div class="folio">5. Результаты</div>
+              <blockquote>
+                «Выборка состояла из <mark>240</mark>&nbsp;слов».
+              </blockquote>
+            </div>
           </div>
-          <article class="excerpt" aria-live="polite" style="--group: #c592be">
-            <small>Введение · абзац 3</small>
-            <blockquote>«Для обработки использовали метод МК».</blockquote>
-            <b>Две расшифровки сокращения</b>
-            <p>
-              Во введении МК означает «метод кластеризации», а в методике —
-              «метод классификации». Проверьте, о каком методе идёт речь.
+          <div class="proof-foot">
+            <p class="verdict" aria-live="polite">
+              <b>Разные числа об одной выборке</b><br />Сверьте объём выборки с
+              исходными данными.
             </p>
-          </article>
+            <button
+              type="button"
+              class="review-toggle"
+              aria-pressed="true"
+              aria-label="Подсветка замечания"
+              hidden
+            >
+              Подсветка <i aria-hidden="true"></i>
+            </button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="product" id="map" aria-labelledby="map-title">
+        <p class="eyebrow">Карта текста · Учебные примеры</p>
+        <h2 id="map-title">Что стоит прочитать вместе</h2>
+        <p>
+          Статью порой переписывают несколько раз за день, отчёт собирают по
+          частям, а к главе книги возвращаются через месяцы. Выберите документ и
+          сравните два места в нём.
+        </p>
+
+        <div class="atlas">
+          <div class="chapters" role="group" aria-label="Выбрать пример" hidden>
+            <button type="button" aria-controls="case-report">
+              Отчёт по гранту <span>Задачи</span>
+            </button>
+            <button type="button" aria-controls="case-study">
+              Статья или ВКР <span>Числа</span>
+            </button>
+            <button type="button" aria-controls="case-spec">
+              Техническое задание <span>Сокращения</span>
+            </button>
+            <button type="button" aria-controls="case-contract">
+              Договор <span>Ссылки</span>
+            </button>
+            <button type="button" aria-controls="case-book">
+              Книга <span>Повторы</span>
+            </button>
+          </div>
+          <div class="case-pages" aria-live="polite">
+            <article id="case-report" class="excerpt">
+              <h3>Где результат по третьей задаче?</h3>
+              <dl class="evidence">
+                <dt>Введение</dt>
+                <dd>
+                  «Задача 3 — оценить <mark>скорость</mark> разметки текста».
+                </dd>
+                <dt>Заключение</dt>
+                <dd>«<mark>Точность</mark> разметки составила 91 %».</dd>
+              </dl>
+              <p>
+                Доля верно размеченных слов отвечает на вопрос о точности. Для
+                третьей задачи нужен другой результат — например, сколько слов
+                удаётся разметить за минуту.
+              </p>
+            </article>
+            <article id="case-study" class="excerpt">
+              <h3>Сколько человек вошло в выборку?</h3>
+              <dl class="evidence">
+                <dt>Методика</dt>
+                <dd>«В тестировании участвовали <mark>46</mark>&nbsp;человек».</dd>
+                <dt>Выводы</dt>
+                <dd>«В тестировании участвовали <mark>48</mark>&nbsp;человек».</dd>
+              </dl>
+              <p>
+                Сверьте записи об участниках. Возможно, 48 человек начали тест и
+                46 его завершили. Тогда оба числа верны, а в рукописи стоит
+                уточнить состав групп.
+              </p>
+            </article>
+            <article id="case-spec" class="excerpt">
+              <h3>Какой модуль обозначили буквами «МК»?</h3>
+              <dl class="evidence">
+                <dt>Перечень оборудования</dt>
+                <dd>
+                  «Модуль <mark>контроля</mark> (МК) регистрирует отклонения».
+                </dd>
+                <dt>Порядок испытаний</dt>
+                <dd>
+                  «Модуль <mark>коррекции</mark> (МК) подаёт управляющий
+                  сигнал».
+                </dd>
+              </dl>
+              <p>
+                Обозначение одно, а расшифровки разные. Сверьте их со схемой.
+                Если это два устройства, закрепите за каждым своё сокращение.
+              </p>
+            </article>
+            <article id="case-contract" class="excerpt">
+              <h3>Куда ведёт ссылка на таблицу 12?</h3>
+              <dl class="evidence">
+                <dt>Текст договора</dt>
+                <dd>
+                  «Тарифы приведены в таблице <mark>12</mark> приложения».
+                </dd>
+                <dt>Последняя таблица в приложении</dt>
+                <dd>«Таблица <mark>11</mark>. Тарифы на обслуживание».</dd>
+              </dl>
+              <p>
+                После перенумерации в пункте могла остаться старая ссылка.
+                Откройте таблицу с тарифами и сверьте её номер с номером в
+                договоре.
+              </p>
+            </article>
+            <article id="case-book" class="excerpt">
+              <h3>Зачем читателю второй раз показывают переправу?</h3>
+              <dl class="evidence">
+                <dt>Глава 2</dt>
+                <dd>
+                  «До первого льда лодки вытаскивали на берег,
+                  <mark>а багры оставляли у старой переправы</mark>».
+                </dd>
+                <dt>Глава 6</dt>
+                <dd>
+                  «Лодки вытаскивали на берег ещё до первого льда,
+                  <mark>а багры оставляли у старой переправы</mark>».
+                </dd>
+              </dl>
+              <p>
+                При переносе сцены описание переправы могло остаться в двух
+                главах. Если повтор задуман как рефрен, его можно сохранить и
+                отметить «Не ошибка».
+              </p>
+            </article>
+          </div>
         </div>
       </section>
-      <section class="product journey">
-        <p class="eyebrow">Участие в бета-тесте</p>
-        <h2>От заявки до первой вычитки</h2>
+
+      <section
+        class="product journey"
+        id="review"
+        aria-labelledby="review-title"
+      >
+        <h2 id="review-title">Как Канон читает документ</h2>
         <ol>
           <li>
-            <b>Оставьте заявку</b>
+            <b>Разбирает структуру</b>
             <p>
-              Выберите тип рукописи и оставьте почту, на которую вам удобно получить приглашение.
+              Канон находит разделы, подписи к рисункам и таблицам, номера
+              источников. Так ссылку [18] в тексте можно сверить со списком
+              литературы, в котором всего 17 записей.
             </p>
           </li>
           <li>
-            <b>Откройте приглашение</b>
+            <b>Ищет связанные фразы</b>
             <p>
-              Если ваш сценарий подойдёт для теста, команда пришлёт письмо с
-              инструкцией по доступу.
+              Один и тот же опыт можно описать разными словами. Поиск по смыслу
+              помогает сопоставить описание в методике с упоминанием в выводах,
+              даже когда между ними несколько глав.
             </p>
           </li>
           <li>
-            <b>Проверьте свой DOCX</b>
+            <b>Показывает, что сверить</b>
             <p>
-              Загрузите файл в браузере. В отчёте по персональной ссылке
-              откройте отмеченные места и решите, какие из них исправить.
+              В отчёте видны раздел, цитата и причина замечания. Вы сверяете его
+              с рукописью, отмечаете «Полезно» или «Не ошибка» и вносите нужные
+              правки в свой файл.
             </p>
           </li>
         </ol>
-        <a class="end-cta" href="#apply">Подать заявку ↑</a>
+      </section>
+
+      <section class="product beta" aria-label="Участие в закрытой бете">
+        <div class="reader-guide">
+          <h2>Перед первой проверкой</h2>
+          <details open>
+            <summary>Какой текст подойдёт для беты?</summary>
+            <p>
+              Возьмите текст после нескольких правок. Подойдёт статья после
+              замечаний рецензента, диссертация перед предзащитой или книга, в
+              которой вы переставляли главы.
+            </p>
+          </details>
+          <details>
+            <summary>Как подготовить файл?</summary>
+            <p>
+              После приглашения вы сможете загрузить DOCX, Markdown (.md) или
+              обычный текст (.txt) в браузере. Если хотите сверить основной
+              текст с приложением, поместите их в один файл.
+            </p>
+          </details>
+          <details>
+            <summary>С чего начать чтение отчёта?</summary>
+            <p>
+              Начните с вкладки «Главное». Там собраны, например, пропуски в
+              нумерации и расхождения в числах. Во вкладке «Проверьте сами» —
+              места, где особенно важен авторский контекст, например переход
+              между мыслями.
+            </p>
+          </details>
+          <details>
+            <summary>Кто сможет открыть отчёт?</summary>
+            <p>
+              Во время проверки файл обрабатывается на сервере Канона. После
+              обработки сервис удаляет загруженный файл. Отчёт с цитатами
+              доступен каждому, у кого есть ссылка. В нём указана дата удаления,
+              а кнопка «Удалить отчёт» позволяет сделать это раньше.
+            </p>
+          </details>
+        </div>
+
+        <aside class="panel" id="apply" aria-labelledby="formtitle">
+          <p class="eyebrow">Закрытый бета-тест</p>
+          <h2 id="formtitle">Попробуйте на своём тексте</h2>
+          <p>
+            Для заявки укажите почту и тип текста. После отбора мы пришлём
+            приглашение и попросим проверить один из ваших черновиков. Нам
+            интересно, что вы исправите, а где оставите свой вариант.
+          </p>
+          <a
+            class="end-cta"
+            href="https://docs.google.com/forms/d/e/1FAIpQLScjAQk9wkzY-cNk_GHwXkcHUlx97tTZ7Z49xyu50bWlk2k0cw/viewform"
+            >Заполнить анкету ↗</a
+          >
+          <div class="qr-entry">
+            <img
+              src="./beta-qr.png"
+              width="160"
+              height="160"
+              alt="QR-код анкеты КАНОН"
+            />
+            <p>
+              <strong>Открыть на телефоне</strong><br />Наведите камеру на код.
+              Откроется анкета в Google Формах.
+            </p>
+          </div>
+        </aside>
       </section>
     </main>
     <footer>
-      <span>Канон</span><span>Сервис проверки научных текстов</span>
+      <span>Канон · Сервис для связных текстов</span
+      ><a href="#map">К примерам ↑</a>
     </footer>
   </body>
 </html>

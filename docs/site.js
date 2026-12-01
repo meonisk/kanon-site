@@ -1,83 +1,85 @@
-const chapters = [...document.querySelectorAll(".chapters button")];
-const excerpt = document.querySelector(".excerpt");
-const fields = [...excerpt.children];
-const examples = [
-  fields.map((field) => field.textContent),
-  [
-    "Методика · абзац 8",
-    "«Состав выборки приведён в таблице 4».",
-    "Таблица не найдена",
-    "В документе есть таблицы 1, 2 и 3. Сверьте номер со списком таблиц после переноса раздела.",
-  ],
-  [
-    "Результаты · абзац 2",
-    "«В эксперименте участвовали 48 человек».",
-    "Разные значения для одной выборки",
-    "В методике указаны 46 участников. Проверьте, какое число относится к этому эксперименту.",
-  ],
-];
-chapters.forEach((button, index) =>
-  button.addEventListener("click", () => {
-    chapters.forEach((item) =>
-      item.setAttribute("aria-pressed", String(item === button)),
-    );
-    excerpt.style.setProperty(
-      "--group",
-      button.style.getPropertyValue("--group"),
-    );
-    fields.forEach((field, i) => {
-      field.textContent = examples[index][i];
-    });
-  }),
-);
+const chapters = document.querySelector(".chapters");
+const buttons = [...chapters.querySelectorAll("button")];
+
+function showExample(id) {
+  for (const button of buttons) {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const selected = panel.id === id;
+    button.setAttribute("aria-pressed", String(selected));
+    panel.hidden = !selected;
+  }
+}
+
+for (const button of buttons) {
+  button.addEventListener("click", () =>
+    showExample(button.getAttribute("aria-controls")),
+  );
+}
 
 const proof = document.querySelector(".proof");
-const toggle = proof.querySelector(".review-toggle");
 const verdict = proof.querySelector(".verdict");
-const campaign = new URLSearchParams(location.search).get("utm_content");
+const toggle = proof.querySelector(".review-toggle");
 const creatives = {
+  links: {
+    title: "Таблицу убрали.",
+    accent: "А ссылку?",
+    lead: "После перенумерации таблиц легко пропустить старую ссылку в соседнем разделе. Канон сверяет отсылки с подписями по всему документу и показывает место для правки.",
+    example: "case-contract",
+    issue: "Проверьте ссылку",
+    reason:
+      "В пункте указана таблица 12. Приложение заканчивается таблицей 11.",
+  },
   numbers: {
     title: "В методике 46.",
     accent: "В выводах 48?",
-    lead: "После пересчёта выборки старое число может остаться в соседней главе. Канон сопоставляет упоминания и показывает оба фрагмента для сверки.",
-    quote: "«В исследовании участвовали ",
-    mark: "48",
-    end: " человек».",
+    lead: "После пересчёта выборки в другой главе может остаться прежнее число. Канон сопоставляет упоминания одного исследования и показывает фрагменты для сверки.",
+    example: "case-study",
     issue: "Сверьте объём выборки",
-    reason: "В методике указаны 46 участников.",
-    chapter: 2,
+    reason:
+      "Уточните, речь идёт обо всех участниках или о тех, кто завершил тест.",
   },
   terms: {
     title: "Одно сокращение.",
     accent: "Два смысла?",
-    lead: "В разных главах одно сокращение легко расшифровать по-разному. Канон отмечает такие места, чтобы автор мог проверить термин перед сдачей.",
-    quote: "«Для обработки использовали метод ",
-    mark: "МК",
-    end: "».",
-    issue: "Сверьте расшифровку",
-    reason: "В рукописи МК обозначает два разных метода.",
-    chapter: 0,
+    lead: "Когда разделы пишут разные авторы, одни и те же буквы могут означать разные вещи. Канон сверяет расшифровки по всему документу.",
+    example: "case-spec",
+    issue: "Две расшифровки «МК»",
+    reason:
+      "В перечне оборудования и в порядке испытаний так названы разные модули.",
   },
 };
-const creative = Object.hasOwn(creatives, campaign) && creatives[campaign];
+const campaign = new URLSearchParams(location.search).get("utm_content");
+const creative = Object.hasOwn(creatives, campaign)
+  ? creatives[campaign]
+  : null;
+
 if (creative) {
   const title = document.querySelector("h1");
   const accent = document.createElement("em");
   accent.textContent = creative.accent;
-  title.replaceChildren(creative.title, document.createElement("br"), accent);
+  title.replaceChildren(creative.title, " ", accent);
   document.querySelector(".lead").textContent = creative.lead;
-  const mark = document.createElement("mark");
-  mark.textContent = creative.mark;
-  proof
-    .querySelector("blockquote")
-    .replaceChildren(creative.quote, mark, creative.end);
+
+  const example = document.getElementById(creative.example);
+  const sections = example.querySelectorAll("dt");
+  const passages = example.querySelectorAll("dd");
+  proof.querySelectorAll(".folio").forEach((label, index) => {
+    label.textContent = sections[index].textContent;
+  });
+  proof.querySelectorAll("blockquote").forEach((quote, index) => {
+    const words = Array.from(passages[index].childNodes, (node) =>
+      node.cloneNode(true),
+    );
+    quote.replaceChildren(...words);
+  });
   const issue = document.createElement("b");
   issue.textContent = creative.issue;
   verdict.replaceChildren(issue, document.createElement("br"), creative.reason);
-  chapters[creative.chapter].click();
-} else {
-  chapters[1].click();
 }
+
+showExample(creative?.example ?? "case-report");
+chapters.hidden = false;
+toggle.hidden = false;
 const reviewedMessage = verdict.cloneNode(true);
 toggle.addEventListener("click", () => {
   const reviewed = toggle.getAttribute("aria-pressed") !== "true";
@@ -86,22 +88,6 @@ toggle.addEventListener("click", () => {
   if (reviewed) {
     verdict.replaceChildren(...reviewedMessage.cloneNode(true).childNodes);
   } else {
-    verdict.textContent = "Исходный фрагмент рукописи";
+    verdict.textContent = "Исходные фрагменты рукописи";
   }
 });
-const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-chapters.forEach((button) =>
-  button.addEventListener("click", () => {
-    if (!motion.matches) return;
-    for (const field of fields) {
-      field.getAnimations().forEach((animation) => animation.cancel());
-      field.animate(
-        [
-          { opacity: 0, transform: "translateX(-8px)" },
-          { opacity: 1, transform: "translateX(0)" },
-        ],
-        { duration: 280, easing: "ease-out" },
-      );
-    }
-  }),
-);
